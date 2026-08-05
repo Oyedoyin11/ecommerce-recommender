@@ -1,0 +1,16 @@
+# Temporary files
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Dataset
+data/*.csv
+
+# Large model files
+model/similarity_df.pkl
+model/customer_product_matrix.pkl
