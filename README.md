@@ -1,158 +1,179 @@
 # 🛒 E-Commerce Product Recommendation System
 
-## Overview
+An interactive machine learning recommendation system that recommends relevant products to customers based on their previous purchase history.
 
-This project is an Item-Based Collaborative Filtering Recommendation System developed using Python, Pandas, Scikit-learn and Streamlit.
+The project uses **Item-Based Collaborative Filtering** and **Cosine Similarity**, with an interactive **Streamlit** web application for generating recommendations.
 
-The system analyzes customers' previous purchases and recommends products they are likely to buy next using Cosine Similarity.
+🔗 **Live Demo:** https://oyedoyin11-ecommerce-recommender.streamlit.app
 
-The project was developed to address the challenge of irrelevant product recommendations commonly experienced by many e-commerce websites.
-
----
-
-## Problem Statement
-
-Many online stores display products that are not relevant to a customer's interests.
-
-This project aims to improve the shopping experience by recommending products based on customers' purchase history.
+🔗 **GitHub Repository:** https://github.com/Oyedoyin11/ecommerce-recommender
 
 ---
 
-## Objectives
+## 📌 Project Overview
+
+Many e-commerce businesses struggle to show customers products that are relevant to their interests.
+
+This project addresses that challenge by analyzing customers' previous purchases and recommending similar products they have not purchased before.
+
+The system demonstrates an end-to-end machine learning workflow:
+
+**Data Preparation → Exploratory Analysis → Recommendation Model → Evaluation → Streamlit Application → Deployment**
+
+---
+
+## 🎯 Problem Statement
+
+When an online store displays irrelevant products, customers may have difficulty discovering products that match their interests.
+
+A recommendation system can improve product discovery by using a customer's previous purchase behavior to suggest relevant products.
+
+This project develops a product recommendation system that uses historical retail transaction data to generate personalized product recommendations.
+
+---
+
+## 🎯 Project Objectives
 
 - Clean and preprocess retail transaction data
+- Analyze customer purchasing behavior
 - Build a customer-product interaction matrix
-- Develop an Item-Based Collaborative Filtering recommendation engine
+- Develop an Item-Based Collaborative Filtering recommendation system
+- Calculate product similarity using Cosine Similarity
+- Generate personalized product recommendations
 - Evaluate recommendation performance
-- Build an interactive Streamlit web application
+- Build an interactive Streamlit application
+- Deploy the application online
 
 ---
 
-## Dataset
+## 📊 Dataset
 
-Online Retail Dataset
+The project uses the **Online Retail Dataset**, which contains transaction information from a retail business.
 
-The dataset contains:
+The dataset includes information such as:
 
 - Customer IDs
 - Product descriptions
 - Stock codes
-- Invoice information
+- Invoice numbers
 - Quantities
-- Prices
+- Unit prices
+- Transaction information
+
+The original dataset is approximately 43 MB and is therefore **not stored in this GitHub repository**.
 
 ---
 
-## Technologies Used
+## 🤖 Recommendation Approach
 
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Streamlit
-- Pickle
-- Jupyter Notebook
+The system uses **Item-Based Collaborative Filtering**.
+
+Instead of directly comparing customers, the system identifies relationships between products based on customers' purchasing behavior.
+
+### How it works
+
+1. Customer purchase history is collected.
+2. A customer-product interaction matrix is created.
+3. Product relationships are calculated using Cosine Similarity.
+4. Similar products are identified for products previously purchased by a customer.
+5. Products the customer has already purchased are excluded.
+6. The remaining products are ranked according to their similarity scores.
+7. The highest-ranked products are presented as recommendations.
+
+### Cosine Similarity
+
+Cosine Similarity measures the similarity between two product vectors based on the angle between them.
+
+A higher similarity score indicates that two products have more similar purchasing patterns.
 
 ---
 
-## Machine Learning Technique
+## 📈 Model Evaluation
 
-This project uses:
+The recommendation system was evaluated using a Top-10 recommendation approach.
 
-- Item-Based Collaborative Filtering
-- Cosine Similarity
+| Metric | Result |
+|---|---:|
+| Customers Evaluated | 4,248 |
+| Successful Hits | 965 |
+| Hit Rate | 22.72% |
+| Precision@10 | 2.27% |
+| Recall@10 | 22.72% |
 
-The recommender identifies products that are frequently purchased together and recommends similar items that the customer has not already purchased.
+### Interpretation
+
+The system successfully generated at least one relevant recommendation for approximately **22.72% of the evaluated customers**.
+
+The relatively low Precision@10 indicates that there is room for improvement in ranking the most relevant products within the top 10 recommendations.
+
+This provides a useful baseline for future improvements such as hybrid recommendation methods and content-based filtering.
 
 ---
 
-## Project Structure
+## 🖥️ Streamlit Application
+
+The project includes an interactive Streamlit application where users can:
+
+- Select a customer
+- View previously purchased products
+- Generate personalized recommendations
+- View similarity scores
+- Download recommendations as a CSV file
+- Open the downloaded CSV file in spreadsheet applications such as Microsoft Excel
+
+### Application Screenshots
+
+#### 🏠 Application Home Page
+
+![Application Home Page](images/app_home.png)
+
+#### 🛍️ Products and Recommendations
+
+![Products and Recommendations](images/products_recommendations1.png)
+
+#### ⭐ Recommendation Results
+
+![Recommendation Results](images/products_recommendations2.png)
+
+#### 📥 Download Recommendations
+
+![Download Recommendations](images/recommendations_excel_download.png)
+
+---
+
+## 🛠️ Technologies Used
+
+- **Python**
+- **Pandas**
+- **NumPy**
+- **Scikit-learn**
+- **Streamlit**
+- **Jupyter Notebook**
+- **Pickle**
+- **Git**
+- **GitHub**
+
+---
+
+## 📁 Project Structure
 
 ```text
-Ecommerce-Recommender/
+ecommerce-recommender/
 │
-├── app.py
+├── .gitignore
 ├── README.md
+├── app.py
 ├── requirements.txt
 │
-├── data/
-│   └── online_retail.csv
-│
 ├── model/
-│   ├── customer_product_matrix.pkl
-│   ├── similarity_df.pkl
+│   ├── customer_purchases.pkl
 │   └── top_similar_products.pkl
 │
 ├── notebooks/
-│   └── Ecommerce_Recommender_System.ipynb
+│   └── e-commerce_recommender.ipynb
 │
 └── images/
-```
-
----
-
-## Results
-
-Evaluation Metrics
-
-- Customers Evaluated: 4248
-- Hit Rate: 0.2272
-- Precision@10: 0.0227
-- Recall@10: 0.2272
-
----
-
-## Features
-
-- Select Customer ID
-- View Previously Purchased Products
-- Generate Product Recommendations
-- Download Recommendations as CSV
-- Responsive Streamlit Interface
-
----
-
-## How to Run
-
-Clone the repository
-
-```bash
-git clone <repository-link>
-```
-
-Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-Run the application
-
-```bash
-streamlit run app.py
-```
-
----
-
-## Future Improvements
-
-- Hybrid Recommendation System
-- Content-Based Filtering
-- Deep Learning Recommender
-- Real-Time Recommendation API
-- Product Search Recommendation
-- Customer Segmentation
-
----
-
-## Author
-
-**Oyedoyin Ogunbowale**
-
-Data Analyst | Aspiring Data Scientist
-
----
-
-## License
-
-This project is for educational and portfolio purposes.
+    ├── app_home.png
+    ├── products_recommendations1.png
+    ├── products_recommendations2.png
+    └── recommendations_excel_download.png
